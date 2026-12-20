@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><title>Admin Absensi · Mitra Pratama</title>
 <meta name="theme-color" content="#0b4f9e">
-<link rel="manifest" href="manifest-admin.json">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -632,7 +632,7 @@ function tag(s){return '<span class="tg '+s+'">'+s+'</span>'}
 /* ===== FOTO & NOTIFIKASI VIA CLOUDFLARE WORKER + TELEGRAM ===== */
 /* Isi dengan alamat Worker Anda, contoh: 'https://absensi-img.namaanda.workers.dev'
    Kosongkan ('') untuk menyimpan foto langsung di Firebase seperti sebelumnya. */
-const WORKER_URL='';
+const WORKER_URL='https://absensi-img.astrob379.workers.dev';
 const fotoSrc=s=>String(s||'').startsWith('tg:')?WORKER_URL+'/img/'+encodeURIComponent(String(s).slice(3)):s;
 const dataUrlKeBlob=u=>{const m=/^data:([^;]+);base64,(.+)$/.exec(u||'');if(!m)return null;const b=atob(m[2]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m[1]})};
 async function tokenFb(){try{return window.fbToken?await window.fbToken():null}catch(e){return null}}
